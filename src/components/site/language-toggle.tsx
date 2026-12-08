@@ -12,7 +12,7 @@ export function LanguageToggle() {
       size="sm"
       aria-label="Switch language / Changer de langue"
       onClick={() => setLang(lang === "fr" ? "en" : "fr")}
-      className="w-11 shrink-0 font-mono text-xs font-semibold"
+      className="h-11 w-11 shrink-0 font-mono text-xs font-semibold"
     >
       {lang === "fr" ? "EN" : "FR"}
     </Button>

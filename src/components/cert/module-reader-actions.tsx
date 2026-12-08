@@ -42,7 +42,7 @@ export function ModulePagination({
   return (
     <div className="flex items-center justify-between gap-3">
       {prevHref ? (
-        <Button nativeButton={false} render={<Link href={prevHref} />} variant="outline" className="flex-1 justify-start sm:flex-none">
+        <Button nativeButton={false} render={<Link href={prevHref} />} variant="outline" className="h-11 min-w-0 flex-1 basis-0 justify-start sm:flex-none sm:basis-auto">
           <ChevronLeft className="size-4" />
           <span className="truncate">{prevLabel}</span>
         </Button>
@@ -51,14 +51,14 @@ export function ModulePagination({
           nativeButton={false}
           render={<Link href={`/certifications/${certSlug}/cours`} />}
           variant="outline"
-          className="flex-1 justify-start sm:flex-none"
+          className="h-11 min-w-0 flex-1 basis-0 justify-start sm:flex-none sm:basis-auto"
         >
           <ChevronLeft className="size-4" />
           {t("moduleUi", "allModules")}
         </Button>
       )}
       {nextHref && (
-        <Button nativeButton={false} render={<Link href={nextHref} />} className="flex-1 justify-end sm:flex-none">
+        <Button nativeButton={false} render={<Link href={nextHref} />} className="h-11 min-w-0 flex-1 basis-0 justify-end sm:flex-none sm:basis-auto">
           <span className="truncate">{nextLabel}</span>
           <ChevronRight className="size-4" />
         </Button>

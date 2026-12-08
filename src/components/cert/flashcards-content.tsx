@@ -23,7 +23,7 @@ export function FlashcardsContent({ slug, activeDomainId }: { slug: string; acti
         <Link
           href={`/certifications/${cert.slug}/fiches`}
           className={cn(
-            "rounded-full border px-3 py-1.5 text-xs font-medium",
+            "inline-flex min-h-10 items-center rounded-full border px-3.5 py-2 text-xs font-medium",
             !activeDomain ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary/60",
           )}
         >
@@ -34,7 +34,7 @@ export function FlashcardsContent({ slug, activeDomainId }: { slug: string; acti
             key={domain.id}
             href={`/certifications/${cert.slug}/fiches?domaine=${domain.id}`}
             className={cn(
-              "rounded-full border px-3 py-1.5 text-xs font-medium",
+              "inline-flex min-h-10 items-center rounded-full border px-3.5 py-2 text-xs font-medium",
               activeDomain === domain.id
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border hover:border-primary/60",

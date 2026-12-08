@@ -1,1011 +1,225 @@
 import type { Certification } from "@/content/types";
 
+// Aligned with the official "Claude Certified Associate – Foundations" exam guide v1.1,
+// effective December 7, 2026 (exam code CCAO-F).
 const certification: Certification = {
   slug: "anthropic-claude-certified-associate",
   providerId: "anthropic",
-  code: "CCA",
-  name: "Claude Certified Associate",
+  code: "CCAO-F",
+  name: "Claude Certified Associate – Foundations",
   level: "Associate",
   tagline:
-    "Master Claude models and the Anthropic API to earn a rigorous, hands-on associate-level certification.",
+    "Use Claude at work with intent: precise requests, verified outputs, the right tools, repeatable workflows, and responsible use.",
   description:
-    "This prep course for Anthropic's Claude Certified Associate (CCA) certification covers the fundamentals of Claude models, prompt engineering, technical integration with the Anthropic API, responsible AI, and business best practices around agents and RAG. It's designed for developers, product managers, and consultants who use or deploy Claude in the enterprise and want to structure their studying around concrete cases rather than generalities. This content is an independent prep course produced by SkillCert AI, not affiliated with or endorsed by Anthropic: exam details (price, duration, number of questions, passing score) are indicative and should be verified on the official website before registering.",
-  officialUrl: "https://www.anthropic.com/learn/certifications",
+    "This prep course follows the official Claude Certified Associate – Foundations (CCAO-F) exam guide, version 1.1, effective December 7, 2026. The exam is for professionals who use Claude as a core productivity tool (operations, marketing, project management, HR, communications, education, consulting) and checks six skills: defining a task, evaluating an output, choosing the capability and model, designing a workflow, configuring Projects and knowledge, and applying data-protection and responsible-use rules. No API knowledge is required: everything happens in claude.ai (web, desktop, or mobile).",
+  officialUrl:
+    "https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification",
   format: {
-    questionCount: 60,
-    durationMinutes: 90,
-    passingScore: "75% (indicative)",
-    price: "Indicative, verify on the official Anthropic website",
-    deliveryMode: "Online, remotely proctored exam",
+    questionCount: 70,
+    durationMinutes: 120,
+    passingScore: "720 on a 100 to 1,000 scale (60 scored items, 10 unscored)",
+    price: "USD 99 (Claude Partner Network)",
+    deliveryMode: "Proctored through Pearson VUE, online (OnVUE) or at a test center; in English or Japanese",
     isOfficialCertification: true,
   },
   domains: [
-    {
-      id: "fondamentaux-modeles",
-      title: "Claude Model Fundamentals and Product Positioning",
-      weightPercent: 18,
-      summary:
-        "Know the Claude model families, their speed/cost/intelligence trade-offs, the context window, and the available access channels to choose the right model for the use case.",
-    },
-    {
-      id: "ingenierie-prompt",
-      title: "Prompt Engineering",
-      weightPercent: 24,
-      summary:
-        "Structure reliable prompts using system prompts, XML tags, few-shot examples, and guided reasoning (chain-of-thought) to get precise, reproducible responses.",
-    },
-    {
-      id: "integration-api",
-      title: "Technical Integration with the Anthropic API",
-      weightPercent: 28,
-      summary:
-        "Use the Messages API day to day: streaming, tool use, vision, token management, and cost optimization in a real application.",
-    },
-    {
-      id: "ia-responsable",
-      title: "Responsible AI and Usage Policy",
-      weightPercent: 16,
-      summary:
-        "Understand Constitutional AI, red teaming, Anthropic's Usage Policy, and best practices for limiting safety and hallucination risks.",
-    },
-    {
-      id: "cas-usage-metier",
-      title: "Business Use Cases and Best Practices",
-      weightPercent: 14,
-      summary:
-        "Know when to build a simple API call, a RAG pipeline, or a full agent, and how to evaluate response quality before going to production.",
-    },
+    { id: "definition-tache", title: "Task definition and prompting", weightPercent: 15, summary: "Turn a business goal into a complete request, break down oversized deliverables, and diagnose a prompt that underperforms." },
+    { id: "evaluation-sorties", title: "Output evaluation and quality control", weightPercent: 20, summary: "Judge whether an output is ready to use, spot hallucinations, match review depth to the stakes, and pick the right format for the reader." },
+    { id: "choix-capacite-modele", title: "Capability, model, and context selection", weightPercent: 15, summary: "Choose among chat, Projects, Artifacts, research, code-executed analysis, Skills, connectors, and memory, then the model tier and effort, and manage context for long work." },
+    { id: "workflows", title: "Workflow design and integration", weightPercent: 18, summary: "Split steps between Claude and people, avoid over-delegation, make recurring tasks repeatable, and explain honestly what Claude can do." },
+    { id: "configuration-connaissances", title: "Configuration and knowledge management", weightPercent: 15, summary: "Configure a Project (instructions, knowledge, Skills, memory), manage connectors and uploads, write durable instructions, and diagnose a degrading setup." },
+    { id: "usage-responsable", title: "Responsible use, data protection, and governance", weightPercent: 17, summary: "Judge whether a use case is appropriate, protect sensitive data, vet third-party Skills and connectors, and tell a policy gap from a training gap." },
   ],
   modules: [
     {
-      slug: "panorama-modeles-claude",
-      domainId: "fondamentaux-modeles",
-      title: "Overview of Claude Models and Product Positioning",
+      slug: "formuler-une-tache",
+      domainId: "definition-tache",
+      title: "Write a request Claude can get right the first time",
       readMinutes: 9,
-      summary:
-        "This module introduces the Claude model families, their performance trade-offs, the context window, multimodal capabilities, and the different channels for accessing the Anthropic platform.",
+      summary: "This module shows how to go from a business goal to a complete request, how to break down a large deliverable, and how to find the cause of a disappointing prompt.",
       keyPoints: [
-        "Claude comes in several model families offering different trade-offs between intelligence, speed, and cost.",
-        "The context window determines how much text the model can take into account in a single request.",
-        "Claude can analyze images and, in certain configurations, interact with a graphical interface through computer use.",
-        "Access to Claude goes through claude.ai, Claude Code, the direct Anthropic API, or partner cloud platforms like Amazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry.",
-        "The model's knowledge is fixed at a training cutoff date unless external tools (web search, provided documents) are used.",
+        "A good request states the role, context, task, audience, constraints, and output format.",
+        "Claude does not know your company, your clients, or your past decisions: that context has to be provided.",
+        "A large deliverable is split into stages, with a checkpoint between each one.",
+        "A weak prompt almost always comes down to missing context, an ambiguous instruction, a missing constraint, or the wrong strategy.",
+        "When a chat is cluttered with conflicting versions, start a fresh chat with a clean request.",
       ],
       sections: [
-        {
-          heading: "The Claude Model Families",
-          body: "Anthropic's Claude lineup is organized into several model families, historically named Opus, Sonnet, and Haiku, each addressing a different usage profile. Models in the Opus family aim for the highest level of reasoning ability: they're well suited to complex tasks, multi-step reasoning, in-depth document analysis, or driving autonomous agents on open-ended problems. Their cost per token is higher and their latency greater than the other families.\n\nModels in the Sonnet family offer a balanced trade-off between intelligence, speed, and cost. They suit the majority of professional use cases: conversational assistants, content generation, code analysis, automated customer support. It's often the recommended starting point before evaluating whether a more capable or more economical model is needed.\n\nModels in the Haiku family prioritize speed and the lowest cost. They're well suited to simple, repetitive, high-volume tasks: classification, short information extraction, content moderation, request routing. For the exam, keep in mind that choosing a model isn't a question of absolute quality but of matching task complexity, available budget, and latency constraints.",
-        },
-        {
-          heading: "Context Window and Multimodal Capabilities",
-          body: "The context window refers to the maximum number of tokens — units of text used by the model — that a request can contain, combining system instructions, conversation history, and provided documents. Recent Claude models offer very large context windows, making it possible to fit a long document, an entire codebase, or an extended conversation history into a single request, where earlier generations of language models required splitting content into small chunks.\n\nBeyond text, Claude is multimodal on input: it can analyze images provided as base64 or via a URL, enabling use cases like reading charts, analyzing screenshots, or describing photos. Certain advanced configurations also support computer use, where Claude observes successive screenshots of an interface and issues actions (clicks, keystrokes) to automate a task on a computer — a use case valuable for automating tests or repetitive business processes.",
-        },
-        {
-          heading: "Where and How to Access Claude",
-          body: "The same Claude model can be consumed through several distinct channels. The claude.ai interface targets end users for direct conversational use. Claude Code is a command-line tool built for developers to assist with writing and maintaining code directly in a terminal. The Anthropic API, sometimes called the Claude Developer Platform, lets you integrate Claude programmatically into an application through structured HTTP calls built around the Messages API.\n\nFor companies already committed to a cloud provider, Claude is also available through partner platforms: Amazon Bedrock, Google Cloud Vertex AI, and Microsoft Foundry. These integrations let you take advantage of the billing, governance, and security tooling already in place with that cloud provider, while using the same Claude models. A certification candidate should be able to identify which channel fits which context: rapid prototyping via claude.ai, product integration via the direct API, or deployment in a regulated cloud environment via a partner.",
-        },
-        {
-          heading: "Typical Use Cases and Limits to Know",
-          body: "Claude is used in the enterprise for writing assistance, customer support, document summarization, unstructured data analysis, code generation and review, as well as building agents capable of executing multi-step tasks. These use cases share a common thread: they leverage the model's ability to understand natural language and produce structured or conversational output.\n\nIt's just as important to know the model's limits. Claude's knowledge is fixed at a training cutoff date: without access to a web search tool or documents provided in context, the model can't know about events that occurred after that date. Like any large language model, Claude can produce hallucinations — confidently stated but factually incorrect claims — which calls for particular vigilance on high-stakes use cases. Finally, usage cost grows with the volume of tokens processed, which directly ties model choice and prompt optimization to a project's economic viability.",
-        },
+        { heading: "What a complete request contains", body: "An effective request answers the questions a colleague would ask before starting: for whom, for what goal, with which information, under which constraints, and in what form. In practice you give the expected role (for example \"internal communications lead\"), the context (the company, the situation, what has already been decided), the precise task, the audience, the constraints (length, tone, what must not appear), and the format (table, email, bullet plan). The element most often missing is the context Claude does not have by default: internal figures, product names, house rules. Without it, the answer stays generic, even with the best model." },
+        { heading: "Break down and sequence", body: "A deliverable that mixes several sub-products (a plan, a budget, a slide deck) works better in stages. You produce the base first (the plan), validate it, then build on it. Each stage has a checkpoint, so an early error does not spread. The strategy depends on the task type: examples to enforce a format, explicit criteria for an evaluation, provided sources for a synthesis. Inside a Project, successive stages share the same instructions and knowledge, so nothing has to be repeated." },
+        { heading: "Diagnose a disappointing prompt", body: "Find the cause before rewriting. A generic answer points to missing context. An answer that goes the wrong way points to an ambiguous instruction. An answer that is too long or in the wrong tone points to a missing constraint. An unfit answer despite a clear request points to the wrong strategy (for example asking for an exact calculation in prose instead of using code execution). If several iterations have piled up conflicting instructions, start a new chat and carry over only the decisions you kept." },
       ],
     },
     {
-      slug: "techniques-ingenierie-prompt",
-      domainId: "ingenierie-prompt",
-      title: "Prompt Engineering Techniques for Claude",
+      slug: "verifier-les-sorties",
+      domainId: "evaluation-sorties",
+      title: "Check an output before using it",
       readMinutes: 10,
-      summary:
-        "This module details the prompting techniques that improve the reliability of Claude's responses: system prompts, XML tags, few-shot examples, chain-of-thought, and structuring best practices.",
+      summary: "This module covers evaluating an output against its requirements, spotting hallucinations, matching review depth to the stakes, and choosing a format that fits the reader.",
       keyPoints: [
-        "The system prompt defines the assistant's role, tone, and durable constraints for the entire conversation.",
-        "XML tags clearly structure the different parts of a prompt (instructions, documents, examples) and improve the model's parsing reliability.",
-        "Few-shot examples improve output format consistency more effectively than a long text description.",
-        "Chain-of-thought — asking the model to reason step by step — improves quality on complex reasoning tasks.",
-        "Placing stable content before variable content in a prompt favors cache reuse and reduces costs.",
+        "Every output gets a status: ready to use, needs revision, or needs human correction.",
+        "A precise, confident citation can be invented: only opening the source confirms it.",
+        "Review depth depends on the consequence of an error: an internal draft and a filing to a regulator do not get the same check.",
+        "A figure that must be exact is computed with code-executed analysis, not in prose.",
+        "An accurate output can still be unfit: format and level of detail depend on the reader.",
       ],
       sections: [
-        {
-          heading: "The Role of the System Prompt",
-          body: "In the Messages API, the system prompt is a field distinct from the conversation messages. It's used to define durable instructions: the role Claude should play, the expected tone, the desired output format, the business constraints to respect, or the limits of what the assistant should or shouldn't do. Unlike user messages, which vary with every conversation turn, the system prompt generally stays stable across an entire session, which makes it a good candidate for prompt caching.\n\nAn effective system prompt is precise and actionable rather than vague. Rather than writing a generic instruction like \"answer helpfully,\" a well-designed prompt specifies, for example, the target audience, the expected response length, the register of language, and the cases where the assistant should refuse to answer or ask for clarification. This precision reduces response variability and makes regression testing easier on a production product.",
-        },
-        {
-          heading: "Structuring a Prompt with XML Tags",
-          body: "Claude has been trained to reliably recognize XML-style tagged structures in a prompt. Using tags like <document>, <instructions>, <example>, or <context> makes it possible to clearly separate the different components of a complex request: the source content to process, the instructions to follow, and reference examples. This structuring reduces ambiguity, especially when the prompt mixes several types of content, for example a long document followed by a specific question about it.\n\nThis practice is particularly useful for prompts generated automatically by an application, where variable content (a user question, an uploaded document) needs to be clearly isolated from fixed instructions to avoid confusion, or even an attempted prompt injection where a user tries to pass off content as a system instruction.",
-        },
-        {
-          heading: "Few-Shot Examples and Zero-Shot Prompting",
-          body: "Zero-shot prompting means asking for a response without providing a prior example, relying solely on text instructions. This approach works well for simple or generic tasks. For tasks where the output format needs to be precise and consistent, such as extracting structured fields from free text, few-shot prompting — providing two or three representative input/output examples — generally improves reliability more effectively than a text description of the format, however detailed.\n\nThe choice of examples matters as much as their number: varied examples covering typical edge cases (missing values, ambiguous formats) give the model a better sense of the expected range of behavior than a series of examples that are too similar to one another.",
-        },
-        {
-          heading: "Guided Reasoning with Chain-of-Thought",
-          body: "For tasks that require multiple reasoning steps, such as a calculation, a logical analysis, or a decision involving several criteria, explicitly asking Claude to reason step by step before giving its final answer generally improves the accuracy of the result. This technique, called chain-of-thought, lets the model break the problem down rather than jumping straight to a conclusion.\n\nOn recent Claude models, an extended thinking mechanism can also be enabled at the API request level to let the model deliberate more before answering, which is useful on difficult problems but increases token consumption and therefore cost. A good prompt engineering instinct is to reserve this deeper reasoning for tasks that genuinely need it rather than applying it across the board.",
-        },
-        {
-          heading: "Prompt Stability and General Best Practices",
-          body: "A well-designed prompt separates stable content, like the system prompt and the description of available tools, from variable content, like the specific question the user is asking at that moment. This organization isn't just a matter of readability: it directly affects the effectiveness of prompt caching on the API side, since the cache works by prefix matching and a single differing byte at the start of the prompt invalidates everything that follows.\n\nFinally, it's recommended to iterate on prompts in a measured way, comparing the responses obtained on a small set of representative cases rather than judging from a single example, and to document the prompt versions used in production the way you would document a software dependency.",
-        },
+        { heading: "Judge fitness for purpose", body: "You compare the output with the original requirements, the provided sources, and professional standards. The question is not \"is it well written?\" but \"is it accurate, complete, relevant, and usable for this purpose?\". You end with an explicit status: ready, needs revision (Claude can fix it with a precise instruction), or needs human correction (the defect requires expertise or information Claude does not have). Accountability for AI-assisted work stays with the person who uses it." },
+        { heading: "Spot hallucinations", body: "Warning signs include very precise unsourced details (an author, a journal, and a year for a study), figures stated with no origin, internal inconsistencies, and bias. Verification is simple: open the cited source and check that it says that, cross-check with an independent source, ask Claude where each claim comes from. An unsourced claim does not inherit the reliability of the other claims in the same document." },
+        { heading: "Review, escalation, and format", body: "The more an error would cost, the deeper the review: an internal note gets a quick read, while external communication or a legal or financial document gets full verification and a named human sign-off. Then you adapt the output to its reader: one page of decisions for leadership, structured data for a spreadsheet, an artifact for a reusable document, code output for an exact calculation, a Skill-produced document to follow a brand template." },
       ],
     },
     {
-      slug: "integration-messages-api",
-      domainId: "integration-api",
-      title: "Integrating the Messages API: Streaming, Tool Use, Vision, and Costs",
-      readMinutes: 12,
-      summary:
-        "This module covers the practical use of Anthropic's Messages API: request structure, streaming, tool calling, image input, and token and cost management.",
+      slug: "choisir-capacite-modele",
+      domainId: "choix-capacite-modele",
+      title: "Choose the right capability, model, and context strategy",
+      readMinutes: 10,
+      summary: "This module reviews claude.ai capabilities, choosing a model tier and effort, and managing context and memory for long work.",
       keyPoints: [
-        "Every interaction with Claude through the API goes through a single endpoint, the Messages API, which accepts messages with a user or assistant role.",
-        "The response's stop_reason field indicates why the model stopped generating, for example end_turn, max_tokens, or tool_use.",
-        "Tool use lets Claude call functions defined by the developer by returning a structured block that the application must execute and then return as a result.",
-        "Streaming mode returns the response progressively and avoids timeouts on long responses.",
-        "Prompt caching and the Batch API are two direct levers for reducing API usage costs at high volume.",
+        "Chat, Projects, Artifacts, research, code-executed analysis, Skills, connectors, and memory serve different needs and can be combined.",
+        "Pick the model tier by complexity and stakes: a fast, low-cost model is often right for simple, repeated tasks.",
+        "Effort sets thinking depth: high for hard analysis, low for mechanical tasks.",
+        "For long work, summarize decisions, save them in a Project, and start a fresh chat.",
+        "Memory needs upkeep: review, edit, delete, and use incognito for what should not be kept.",
       ],
       sections: [
-        {
-          heading: "The Messages API in Practice",
-          body: "All programmatic interactions with Claude go through a single endpoint, the Messages API. A request includes at minimum a target model, a maximum number of output tokens, and a list of messages, each associated with a role, user or assistant. The response returned contains one or more content blocks, generally text, but potentially other block types depending on the features enabled, such as thinking blocks or tool calls.\n\nThe conversation is managed statelessly on the server side: it's up to the application to send the full history of relevant messages with each new request so the model has the context it needs. This simple design allows for a great deal of flexibility, for example to summarize or filter the history before sending it back, but it does require the application to manage conversation persistence itself.",
-        },
-        {
-          heading: "Streaming for Long Responses",
-          body: "By default, an API request waits for the complete response to be generated before returning it, which can take time for long responses and risks triggering timeouts on the client side or across the network infrastructure. Streaming mode solves this problem by returning the response progressively, event by event, as the model generates text.\n\nStreaming is recommended whenever the expected response might be long, or for any user interface where you want to display text as it's produced, as in a conversational assistant. It's also useful for observing, in real time, the tool calls requested by the model within an agentic loop.",
-        },
-        {
-          heading: "Tool Use: Giving Claude Capabilities",
-          body: "Tool use, also called function calling, lets you describe to Claude a set of available tools, each with a name, a description, and a schema of expected parameters. When the model determines that a tool is needed to answer the request, it returns a block of type tool_use containing the tool's name and the parameters to use, and the response's stop_reason field takes the value tool_use.\n\nIt's then up to the application to actually execute that tool, for example querying a database or calling an external API, and then return the result to the model as a tool_result block in a new user message. The model can then continue the conversation taking that result into account, or request another tool call. This loop — request, execution, result, new request — forms the basis of most agents built with the Claude API. Several tool calls can be requested in parallel within a single response and must be executed and returned together.",
-        },
-        {
-          heading: "Image Input and Multimodal Content",
-          body: "The Messages API accepts content blocks of type image in addition to text, with a source provided either as base64 or as a public URL. This mechanism makes it possible to build applications that mix text and images in a single request, for example to ask Claude to describe a screenshot, extract information from a chart, or compare several images with one another.\n\nProcessing an image consumes a number of tokens that depends on its resolution, which needs to be factored into the cost estimate of a request when large images are sent regularly.",
-        },
-        {
-          heading: "Token Management and Cost Optimization",
-          body: "The cost of a request to the Claude API depends on the number of input and output tokens, generally with different rates for each direction and depending on the model chosen. A token represents a unit of text, roughly a portion of a word, not a full character or word. Before sending a request that's costly at volume, it's possible to estimate a prompt's token count through a dedicated token-counting endpoint.\n\nTwo main levers help reduce costs at scale. Prompt caching lets you cache a stable, repeated portion of the prompt, like a long system prompt or the tool descriptions, to avoid being billed for it in full on every request. The Batch API lets you submit a large number of non-urgent requests for asynchronous processing at a reduced cost compared to equivalent synchronous calls — a good fit for tasks like bulk document classification that don't require an immediate response.",
-        },
+        { heading: "Capabilities and when to use them", body: "Chat suits one-off requests. A Project groups the instructions, knowledge, and chats of one use case. An artifact produces standalone, reusable content (a document, a table, a small app). Research explores several sources and cites them. Code-executed analysis computes on real files (spreadsheets, CSV) with an exact, reproducible result. A Skill packages a reusable procedure (formatting, brand template). Connectors give access to Google Drive, Gmail, calendar, and other tools. Memory keeps preferences and context from one chat to the next." },
+        { heading: "Model and effort", body: "Claude models come in tiers that trade quality, speed, and cost. The exam does not ask you to remember prices or context sizes: it checks that you can justify a choice. A simple, repeated task (sorting short messages, reformatting lists) works very well with a fast model; a strategic analysis or multi-step reasoning justifies a more capable model and higher effort. Either way, you check quality on a sample before scaling, and you can defend your choice against the alternatives." },
+        { heading: "Context and memory", body: "A very long chat gets slow and can lose track of earlier decisions. The right move: summarize the decisions, save them in the Project's knowledge or instructions, then start a new chat. Claude's memory can be reviewed and edited in settings: correct what has become wrong, delete what is no longer useful. An incognito chat feeds neither memory nor history, which suits sensitive or exploratory topics." },
       ],
     },
     {
-      slug: "securite-ia-responsable",
-      domainId: "ia-responsable",
-      title: "Safety, Constitutional AI, and Responsible Usage Policy",
-      readMinutes: 8,
-      summary:
-        "This module presents Anthropic's safety principles: Constitutional AI, red teaming, usage policy, handling model refusals, and best practices around hallucinations.",
+      slug: "concevoir-workflows",
+      domainId: "workflows",
+      title: "Design workflows with Claude",
+      readMinutes: 10,
+      summary: "This module covers splitting work between Claude and people, repeatable workflows, end-to-end deliverables, and presenting Claude's capabilities to stakeholders.",
       keyPoints: [
-        "Constitutional AI trains the model to follow an explicit set of principles rather than relying solely on direct human feedback.",
-        "Red teaming involves adversarially testing a model before deployment to identify ways it could be misused.",
-        "Anthropic's Usage Policy defines the permitted and prohibited uses of the API and applies to every developer integrating Claude.",
-        "A model refusal, signaled by stop_reason set to refusal, should be treated as useful information rather than an error to work around.",
-        "Hallucinations remain possible with any large language model and call for human verification on high-stakes use cases.",
+        "Each step is classified: Claude-executed, human-retained, or human-reviewed.",
+        "Delegation criteria are reversibility, stakes, the need for judgment or empathy, and accountability.",
+        "A recurring task becomes reliable with a Project, a Skill, and shared knowledge rather than improvised prompts.",
+        "An end-to-end deliverable chains scoping, sourced research, code analysis, and an actionable synthesis.",
+        "Describe what Claude does well and its limits without overstating or understating, along with the planned human oversight.",
       ],
       sections: [
-        {
-          heading: "The Principle of Constitutional AI",
-          body: "Anthropic developed a training approach called Constitutional AI, in which the model learns to evaluate and correct its own responses against an explicit set of principles, a kind of constitution, rather than relying solely on a massive volume of direct human feedback on each individual response. The idea is to make the model's behavior more predictable and easier to evolve, by making the desired values explicit rather than leaving them implicit in training data.\n\nFor a certification candidate, the important thing to remember isn't the technical detail of the method, but the fact that Anthropic emphasizes a safety approach built into training itself, rather than handled solely after the fact through external filters.",
-        },
-        {
-          heading: "Red Teaming and Robustness Testing",
-          body: "Before a model is made available, Anthropic and external teams run red teaming campaigns: adversarial tests where experts deliberately try to get the model to produce dangerous, biased, or non-compliant output, in order to identify weaknesses before a large-scale deployment. These tests cover a range of areas, from generating dangerous content to manipulating or bypassing system instructions through malicious users.\n\nThe findings from these campaigns feed into later adjustments to the model and to platform-level safety mechanisms. A company deploying Claude in a product can apply the same logic by running its own adversarial tests on its specific use case before going to production.",
-        },
-        {
-          heading: "Anthropic's Usage Policy",
-          body: "The Usage Policy published by Anthropic defines the permitted and explicitly prohibited uses of its models, whether through claude.ai or through the API. It covers, for example, a prohibition on generating content intended to harm people, on bypassing critical safety measures, or on using the model in high-risk contexts without appropriate human oversight, such as certain automated medical or legal decisions.\n\nAny developer integrating the Claude API into an application is responsible for complying with this policy for their own use case, including when it's the application's end users who interact with the model indirectly. Ignoring this responsibility risks not only having API access suspended, but also reputational and legal risk for the company deploying the application.",
-        },
-        {
-          heading: "Model Refusals and Handling Hallucinations",
-          body: "When Claude determines that a request violates its safety principles, the response may end with stop_reason set to refusal, along with structured information to help understand the refusal category. A well-designed application checks this field before treating the response as normal output, and adapts the message shown to the end user rather than treating the refusal as a technical error to retry in a loop.\n\nIndependent of explicit refusals, any large language model, including Claude, can produce hallucinations: statements made confidently but incorrectly. To limit this risk on high-stakes use cases, best practices include grounding responses in verified documents provided in context, requesting verifiable citations when relevant, and maintaining human oversight on critical decisions rather than presenting the model's output as absolute truth.",
-        },
+        { heading: "Delegate without over-delegating", body: "Anthropic's AI Fluency framework defines four competencies: Delegation, Description, Discernment, and Diligence. Delegation means deciding what Claude does, what a person keeps, and what a person reviews. An action that is irreversible, high-stakes, or affects people (a candidate rejection, a message to an unhappy customer, a performance decision) keeps human sign-off. Over-delegation means handing Claude a decision that needs judgment, empathy, or accountability: exam scenarios test for it." },
+        { heading: "Make a task repeatable", body: "A task done every week with different prompts gives different results from week to week and person to person. You make it reliable with a dedicated Project (stable instructions, reference knowledge), a Skill for the formatting procedure, connectors to current data, and code-execution steps for calculations. When the workflow changes hands, the documented Project lets the colleague run and check it without the original author. Before rolling out, measure the gain and the human rework rate on a pilot." },
+        { heading: "Present capabilities honestly", body: "With leaders who are new to AI, describe what Claude can reliably do for the use case, what it does not do well, the human oversight kept, and realistic outcomes. Promising zero errors or full automation is a mistake, and so is dismissing the tool without measuring it. For a full deliverable (study, analysis, plan), chain: clarify the need, research with cited sources, analyse data with code, then synthesize into an action plan where each recommendation points to a source or a calculation." },
       ],
     },
     {
-      slug: "agents-rag-bonnes-pratiques",
-      domainId: "cas-usage-metier",
-      title: "Building Agents, Assistants, and RAG Systems with Claude",
+      slug: "configurer-projects",
+      domainId: "configuration-connaissances",
+      title: "Configure Projects, knowledge, and Skills",
       readMinutes: 9,
-      summary:
-        "This module presents the most common business usage patterns with Claude: agents with a tool-calling loop, conversational assistants, retrieval-augmented generation (RAG), and evaluating response quality.",
+      summary: "This module explains how to configure a Project, choose between instruction, knowledge, and Skill, manage connectors and uploads, and find the cause of a quality drop.",
       keyPoints: [
-        "An agent combines a Claude model with a tool-calling loop to accomplish open-ended, multi-step tasks.",
-        "RAG (retrieval-augmented generation) involves injecting dynamically retrieved, relevant documents into Claude's context rather than retraining the model.",
-        "A RAG pipeline reduces the risk of hallucination by grounding responses in verifiable sources.",
-        "It's recommended to start at the simplest level, a single API call, before justifying a move to a pipeline and then to a full agent.",
-        "A representative evaluation set (eval set) makes it possible to objectively measure an application's quality before it goes to production.",
+        "One Project per recurring use case: its own instructions, knowledge, Skills, and memory.",
+        "Behaviour goes in instructions, references in knowledge, procedures in a Skill.",
+        "Connect sources that change often and only upload stable, useful files.",
+        "Well-written persistent instructions avoid repeating the same rules in every chat.",
+        "When quality drops, find the responsible layer: instructions, source freshness, Skill version, or accumulated memory.",
       ],
       sections: [
-        {
-          heading: "Choosing the Right Level of Complexity",
-          body: "Faced with a new use case, the first question to ask isn't which sophisticated tool to use, but what the minimum necessary level of complexity is. A simple API call, with no tool or agentic loop, is enough for most classification, summarization, or content generation tasks. A pipeline with a few steps orchestrated by the application's code works well when the business logic is known in advance and can be coded explicitly.\n\nUsing a full agent, where Claude itself decides which tools to call and in what order, is mainly justified when the task is open-ended, multi-step, and hard to fully specify in advance — for example, exploring a problem, searching for information across several sources, and then producing a tailored summary. Building an agent where a simple pipeline would suffice adds complexity, cost, and error risk without a proportional benefit.",
-        },
-        {
-          heading: "Agents and the Tool-Calling Loop",
-          body: "An agent built with the Claude API relies on the tool use loop described in the technical integration domain: the model requests that a tool be executed, the application executes it and returns the result, and the model decides on the next step based on that result, until it produces a final answer. This loop can include a variety of tools: document search, code execution, database queries, or calls to a business API.\n\nThe design of the tools made available to the agent is critical to the system's reliability: precise tool descriptions, strict parameter schemas, and explicit handling of errors returned by a tool noticeably improve the agent's behavior compared to a setup where the entire task is left to the model's judgment alone.",
-        },
-        {
-          heading: "Retrieval-Augmented Generation (RAG)",
-          body: "RAG is an architecture that involves searching, at request time, for the most relevant documents or passages in a knowledge base, then injecting them into the context sent to Claude before generating the response. This approach lets you equip the model with specific, up-to-date knowledge, for example a company's internal documentation, without having to retrain or modify the model itself.\n\nA well-designed RAG pipeline improves both the relevance of responses and their factual reliability, since the model can rely on identified sources rather than solely on its parametric memory, and it allows for citations pointing back to source documents. RAG quality depends heavily on the retrieval step itself: a poor choice of documents upstream limits response quality regardless of the capability of the model used afterward.",
-        },
-        {
-          heading: "Evaluating Quality Before Production",
-          body: "Before deploying a Claude-based application, it's recommended to build an evaluation set, or eval set, made up of examples representative of the real cases the application will need to handle, including edge cases and expected failure cases. This test set makes it possible to objectively measure the impact of a change in prompt, model, or pipeline, rather than relying on a subjective impression from a few manually tested examples.\n\nThis evaluation can combine automated criteria, such as matching an expected format, with qualitative judgment, sometimes carried out by another call to Claude configured as an evaluator. Building this practice into the development cycle early makes it possible to catch regressions before they reach end users and to objectively justify architecture choices, such as moving from a simple call to a RAG pipeline or a full agent.",
-        },
+        { heading: "Instruction, knowledge, or Skill", body: "A Project's instructions describe expected behaviour: tone, format, rules, what to refuse. Knowledge holds reference material: a price list, an internal policy, product documentation. A Skill packages a procedure reused across Projects, such as formatting meeting minutes to the house template. Pasting a twenty-page document into the instructions, or copying a procedure into every Project, are two classic mistakes. You also isolate work streams: one Project for recruiting, another for internal communications." },
+        { heading: "Connectors and uploads", body: "A connector (Google Drive, Gmail, calendar, business tools) gives access to the current version of a source: the right choice for a file that changes every week. An upload suits a stable document. Avoid piling up several versions of the same file, which leads to contradictory answers, and remove outdated documents. The goal is knowledge that is current, relevant, and free of noise." },
+        { heading: "Diagnose a degrading setup", body: "A Project that worked well can start giving dated or inconsistent answers. Check the layers in order: were the instructions changed? is a source outdated or duplicated? did a Skill version change? has memory accumulated wrong information? The fix targets the faulty layer, not a new, longer prompt." },
+      ],
+    },
+    {
+      slug: "usage-responsable",
+      domainId: "usage-responsable",
+      title: "Responsible use, data, and governance",
+      readMinutes: 9,
+      summary: "This module covers assessing a use case, protecting sensitive data, vetting third-party extensions, and responding to policy gaps.",
+      keyPoints: [
+        "A use case is classified as appropriate, appropriate with safeguards, or inappropriate, with a documented rationale.",
+        "Sensitive data is classified, minimized, and anonymized before any upload, following organizational policy.",
+        "A third-party Skill or connector can act on your data: check its origin and access before installing.",
+        "When a rule is unknown, train; when it is known but bypassed, add controls.",
+        "Anthropic's Usage Policy defines what is prohibited, whatever the safeguards.",
+      ],
+      sections: [
+        { heading: "Assess a use case", body: "Before launching a use, check that it suits Claude (the task fits, the delegation is reasonable), that it follows Anthropic's Usage Policy and internal policy, and that the extensions used are trustworthy. Classify it in three categories: appropriate, appropriate with safeguards (human review, anonymization, limited scope), or inappropriate. Ranking candidates by assumed age or scoring employees' reliability from their messages are examples of uses to refuse." },
+        { heading: "Protect data", body: "Classify the data (public, internal, confidential, regulated), share only what is needed, and anonymize or pseudonymize before uploading a file for code-executed analysis. Memory settings and incognito chats keep sensitive information from being retained. All of this happens within the organization's policy, which takes precedence over individual preferences." },
+        { heading: "Policy, ethics, and diligence", body: "Diligence means owning AI-assisted work, disclosing AI use when expected, and watching for bias and transparency failures. Faced with an observed gap, distinguish two causes: a training gap (the rule is unknown, so train) and a control gap (the rule is known but bypassed, so add controls and follow-up). The corrective action targets the real cause." },
       ],
     },
   ],
   glossary: [
-    {
-      term: "Messages API",
-      definition:
-        "The single endpoint of the Anthropic API for interacting with a Claude model, where each request contains a list of messages with a user or assistant role.",
-      domainId: "integration-api",
-    },
-    {
-      term: "System prompt",
-      definition:
-        "A field distinct from the conversation messages that defines the assistant's role, tone, and durable constraints for an entire session.",
-      domainId: "ingenierie-prompt",
-    },
-    {
-      term: "Context window",
-      definition:
-        "The maximum number of tokens a model can take into account in a single request, including instructions, history, and provided documents.",
-      domainId: "fondamentaux-modeles",
-    },
-    {
-      term: "Token",
-      definition:
-        "A unit of text used to measure and bill a model's input and output, roughly corresponding to a portion of a word.",
-      domainId: "integration-api",
-    },
-    {
-      term: "Tool use",
-      definition:
-        "A mechanism, also called function calling, that lets Claude request the execution of a function defined by the developer and then use its result to continue the conversation.",
-      domainId: "integration-api",
-    },
-    {
-      term: "Prompt caching",
-      definition:
-        "An API feature that caches the stable, repeated portion of a prompt to reduce the cost and latency of subsequent requests.",
-      domainId: "integration-api",
-    },
-    {
-      term: "Streaming",
-      definition:
-        "An API response mode that returns generated content progressively rather than waiting for generation to fully complete.",
-      domainId: "integration-api",
-    },
-    {
-      term: "Constitutional AI",
-      definition:
-        "An Anthropic training approach in which the model learns to evaluate and correct its responses against an explicit set of principles rather than relying solely on direct human feedback.",
-      domainId: "ia-responsable",
-    },
-    {
-      term: "Red teaming",
-      definition:
-        "A set of adversarial tests carried out before a model is deployed to identify ways it could produce dangerous output or be misused.",
-      domainId: "ia-responsable",
-    },
-    {
-      term: "Hallucination",
-      definition:
-        "A response produced confidently by a language model but factually incorrect or fabricated.",
-      domainId: "ia-responsable",
-    },
-    {
-      term: "RAG (retrieval-augmented generation)",
-      definition:
-        "An architecture that dynamically retrieves relevant documents and injects them into the model's context before generation, rather than retraining the model on that knowledge.",
-      domainId: "cas-usage-metier",
-    },
-    {
-      term: "Chain-of-thought",
-      definition:
-        "A prompting technique that explicitly asks the model to reason step by step before giving its final answer, useful for complex reasoning tasks.",
-      domainId: "ingenierie-prompt",
-    },
-    {
-      term: "Few-shot prompting",
-      definition:
-        "A prompting technique that provides a few representative input/output examples to improve response format consistency.",
-      domainId: "ingenierie-prompt",
-    },
-    {
-      term: "Zero-shot prompting",
-      definition:
-        "A prompting technique that asks for a response based solely on text instructions, without providing a prior example.",
-      domainId: "ingenierie-prompt",
-    },
-    {
-      term: "XML tagging",
-      definition:
-        "The use of XML-style tags in a prompt to clearly separate the instructions, context, and examples provided to the model.",
-      domainId: "ingenierie-prompt",
-    },
-    {
-      term: "Claude Opus",
-      definition:
-        "The Claude model family offering the highest level of reasoning ability, suited to complex tasks and autonomous agents, at the cost of higher latency and price.",
-      domainId: "fondamentaux-modeles",
-    },
-    {
-      term: "Claude Sonnet",
-      definition:
-        "The Claude model family offering a balanced trade-off between intelligence, speed, and cost, suited to most common professional use cases.",
-      domainId: "fondamentaux-modeles",
-    },
-    {
-      term: "Claude Haiku",
-      definition:
-        "The Claude model family that prioritizes speed and the lowest cost, suited to simple, repetitive, high-volume tasks.",
-      domainId: "fondamentaux-modeles",
-    },
-    {
-      term: "Vision (multimodality)",
-      definition:
-        "Claude's ability to analyze images provided as base64 or via a URL alongside text within the same request.",
-      domainId: "fondamentaux-modeles",
-    },
-    {
-      term: "Agent",
-      definition:
-        "A system that combines a Claude model with a tool-calling loop to autonomously accomplish open-ended, multi-step tasks.",
-      domainId: "cas-usage-metier",
-    },
-    {
-      term: "stop_reason",
-      definition:
-        "A field in the API response indicating why the model stopped generating, for example end_turn, max_tokens, tool_use, or refusal.",
-      domainId: "integration-api",
-    },
-    {
-      term: "Usage Policy",
-      definition:
-        "The policy published by Anthropic defining the permitted and prohibited uses of its models, applicable to every developer integrating the Claude API.",
-      domainId: "ia-responsable",
-    },
-    {
-      term: "Batch API",
-      definition:
-        "An API endpoint that lets you submit a large number of non-urgent requests for asynchronous processing at a reduced cost.",
-      domainId: "integration-api",
-    },
-    {
-      term: "Extended thinking",
-      definition:
-        "A mechanism that lets Claude deliberate more before answering on difficult problems, at the cost of increased token consumption.",
-      domainId: "ingenierie-prompt",
-    },
-    {
-      term: "Eval set (evaluation set)",
-      definition:
-        "A set of representative examples, including edge cases, used to objectively measure the quality of an application's responses before it goes to production.",
-      domainId: "cas-usage-metier",
-    },
+    { term: "CCAO-F", definition: "Exam code of the Claude Certified Associate – Foundations certification, the entry-level credential focused on business use of Claude." },
+    { term: "AI Fluency", definition: "Anthropic framework defining four competencies: Delegation, Description, Discernment, and Diligence. It underpins every exam domain." },
+    { term: "Delegation", definition: "Deciding which steps Claude executes, which a person keeps, and which a person reviews.", domainId: "workflows" },
+    { term: "Description", definition: "Describing the task, context, and expected result precisely so Claude can succeed.", domainId: "definition-tache" },
+    { term: "Discernment", definition: "Critically evaluating Claude's outputs before using them.", domainId: "evaluation-sorties" },
+    { term: "Diligence", definition: "Owning AI-assisted work, transparently and in line with the rules.", domainId: "usage-responsable" },
+    { term: "Project", definition: "A claude.ai workspace that groups the instructions, knowledge, Skills, and chats of one use case.", domainId: "configuration-connaissances" },
+    { term: "Project instructions", definition: "Persistent rules applied to every chat in a Project: tone, format, constraints.", domainId: "configuration-connaissances" },
+    { term: "Knowledge", definition: "Reference documents added to a Project, which Claude consults to answer.", domainId: "configuration-connaissances" },
+    { term: "Artifact", definition: "Standalone content produced by Claude (document, table, page, small app) that can be reused or shared.", domainId: "choix-capacite-modele" },
+    { term: "Skill", definition: "A packaged, reusable procedure (instructions and files) that Claude loads when the task calls for it, such as formatting to a brand template.", domainId: "configuration-connaissances" },
+    { term: "Connector", definition: "Claude's access to an external tool (Google Drive, Gmail, calendar, business tools) to read or act on current data.", domainId: "configuration-connaissances" },
+    { term: "Research", definition: "A capability that explores several sources and cites the ones it uses.", domainId: "choix-capacite-modele" },
+    { term: "Code-executed analysis", definition: "Claude writes and runs code on provided files to produce an exact, reproducible calculation.", domainId: "choix-capacite-modele" },
+    { term: "Memory", definition: "Information Claude keeps from one chat to the next; it can be reviewed, edited, and deleted in settings.", domainId: "choix-capacite-modele" },
+    { term: "Incognito chat", definition: "A chat that feeds neither memory nor history.", domainId: "usage-responsable" },
+    { term: "Effort", definition: "Setting for the model's thinking depth: higher for hard analysis, lower for simple tasks.", domainId: "choix-capacite-modele" },
+    { term: "Hallucination", definition: "Invented information presented confidently, such as a citation or figure with no real source.", domainId: "evaluation-sorties" },
+    { term: "Over-delegation", definition: "Handing Claude a decision that needs human judgment, empathy, or accountability.", domainId: "workflows" },
+    { term: "Usage Policy", definition: "Anthropic's policy that defines prohibited uses of Claude.", domainId: "usage-responsable" },
+    { term: "Scaled score", definition: "A score from 100 to 1,000; passing the CCAO-F exam requires 720." },
   ],
   quizBank: [
-    {
-      id: "anthropic-cca-q01",
-      domainId: "fondamentaux-modeles",
-      difficulty: "facile",
-      question:
-        "Which Claude model family is generally recommended for simple, high-volume tasks where speed and cost are the priority?",
-      options: ["Claude Opus", "Claude Sonnet", "Claude Haiku", "Claude Fable"],
-      correctIndex: 2,
-      explanation:
-        "Claude Haiku prioritizes speed and the lowest cost, making it the right choice for simple, repetitive, high-volume tasks.",
-    },
-    {
-      id: "anthropic-cca-q02",
-      domainId: "fondamentaux-modeles",
-      difficulty: "moyen",
-      question:
-        "A company needs to summarize thousands of support tickets a day with minimal latency and a tight budget. Which recommendation fits best?",
-      options: [
-        "Always use Claude Opus to maximize quality",
-        "Use Claude Haiku for its speed-and-cost profile suited to high volume",
-        "Use Claude Sonnet because it's always cheaper than the other models",
-        "Model choice has no impact on cost or latency",
-      ],
-      correctIndex: 1,
-      explanation:
-        "For a high volume of simple tasks and minimal latency, Claude Haiku offers the best speed-and-cost trade-off.",
-    },
-    {
-      id: "anthropic-cca-q03",
-      domainId: "fondamentaux-modeles",
-      difficulty: "facile",
-      question: "What does a Claude model's context window refer to?",
-      options: [
-        "The length of time the API stays available",
-        "The maximum volume of text, in tokens, taken into account in a single request",
-        "The number of requests allowed per minute",
-        "The size of the model measured in parameters",
-      ],
-      correctIndex: 1,
-      explanation:
-        "The context window corresponds to the maximum number of tokens the model can process in a single request, combining instructions, history, and documents.",
-    },
-    {
-      id: "anthropic-cca-q04",
-      domainId: "fondamentaux-modeles",
-      difficulty: "moyen",
-      question:
-        "A developer wants Claude to analyze a several-hundred-page contract in a single request without splitting it up. Which characteristic makes this possible?",
-      options: [
-        "Tool use",
-        "The extended context window",
-        "Prompt caching",
-        "Streaming mode",
-      ],
-      correctIndex: 1,
-      explanation:
-        "It's the size of the context window that determines how much text can be processed in a single request.",
-    },
-    {
-      id: "anthropic-cca-q05",
-      domainId: "fondamentaux-modeles",
-      difficulty: "difficile",
-      question:
-        "Why might Claude answer incorrectly about a very recent event, even though it's generally high-performing?",
-      options: [
-        "The model refuses on principle to answer any question about current events",
-        "Its knowledge is fixed at a training cutoff date unless it has access to a web search tool or provided documents",
-        "Claude can only process text written in English",
-        "The context window is always too small for this type of question",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Without an external tool for accessing recent information, the model's knowledge remains limited to its training cutoff date.",
-    },
-    {
-      id: "anthropic-cca-q06",
-      domainId: "fondamentaux-modeles",
-      difficulty: "moyen",
-      question:
-        "Besides the direct Anthropic API, which cloud platforms also provide access to Claude models?",
-      options: [
-        "Only through a consumer-facing web interface",
-        "Notably Amazon Bedrock and Google Cloud Vertex AI",
-        "Only through an exclusive partnership with a single cloud provider",
-        "Claude is never available outside the Anthropic API",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Claude is also accessible through partner cloud platforms such as Amazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry.",
-    },
-    {
-      id: "anthropic-cca-q07",
-      domainId: "fondamentaux-modeles",
-      difficulty: "facile",
-      question:
-        "Which statement best describes the general trade-off between the different Claude model families?",
-      options: [
-        "The more expensive a model, the slower it is to respond",
-        "There is a trade-off between intelligence, speed, and cost depending on the model family chosen",
-        "All Claude model families offer exactly the same performance",
-        "Only the most expensive model family can analyze images",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Choosing a model family involves balancing reasoning ability, response speed, and cost per token.",
-    },
-    {
-      id: "anthropic-cca-q08",
-      domainId: "ingenierie-prompt",
-      difficulty: "facile",
-      question: "What is the main role of the system prompt in a request to the Claude API?",
-      options: [
-        "Hold the first question asked by the user",
-        "Define the assistant's role, tone, and durable constraints for the entire conversation",
-        "Store the entire conversation history",
-        "Replace the request's max_tokens parameter",
-      ],
-      correctIndex: 1,
-      explanation:
-        "The system prompt is a distinct field used to set stable instructions that hold for the entire session.",
-    },
-    {
-      id: "anthropic-cca-q09",
-      domainId: "ingenierie-prompt",
-      difficulty: "moyen",
-      question:
-        "A developer wants Claude to consistently return a response in a precise format from free-form text. Which prompting technique improves format reliability the most?",
-      options: [
-        "Making the system prompt as long as possible",
-        "Providing a few few-shot examples illustrating the expected format",
-        "Phrasing the question in all caps",
-        "Only increasing the value of max_tokens",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Providing representative input/output examples generally improves format consistency more effectively than a detailed text description.",
-    },
-    {
-      id: "anthropic-cca-q10",
-      domainId: "ingenierie-prompt",
-      difficulty: "facile",
-      question:
-        "What is the purpose of tags like <document> or <instructions> in a prompt sent to Claude?",
-      options: [
-        "They are required for the API to accept the request",
-        "They help clearly structure the different parts of the prompt for the model",
-        "They replace the JSON format expected in the response",
-        "They are only used for visual formatting on the client side",
-      ],
-      correctIndex: 1,
-      explanation:
-        "XML-style tagging clearly separates instructions, context, and examples, which reduces ambiguity for the model.",
-    },
-    {
-      id: "anthropic-cca-q11",
-      domainId: "ingenierie-prompt",
-      difficulty: "moyen",
-      question:
-        "For a multi-step reasoning problem, which prompting technique generally helps Claude produce a correct answer the most?",
-      options: [
-        "Asking for a one-word answer",
-        "Explicitly asking the model to reason step by step before concluding",
-        "Repeating the question three times in the same message",
-        "Removing the system prompt from the request",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Chain-of-thought, which asks for explicit reasoning before the conclusion, generally improves accuracy on complex tasks.",
-    },
-    {
-      id: "anthropic-cca-q12",
-      domainId: "ingenierie-prompt",
-      difficulty: "difficile",
-      question:
-        "A team notices that its prompt cache is almost never used, even though it sends a nearly identical prompt with every request. What is the most likely cause?",
-      options: [
-        "The cache only works on certain days of the week",
-        "A variable element, like a timestamp, is inserted early in the prompt and invalidates everything after it",
-        "The model used is too recent to benefit from caching",
-        "XML tags inherently prevent caching",
-      ],
-      correctIndex: 1,
-      explanation:
-        "The cache works by prefix matching: a single variable element placed early in the prompt invalidates caching for all the content that follows.",
-    },
-    {
-      id: "anthropic-cca-q13",
-      domainId: "ingenierie-prompt",
-      difficulty: "moyen",
-      question:
-        "Which practice is recommended for showing Claude the style or output structure expected without writing long text-based rules?",
-      options: [
-        "Only enable prompt caching",
-        "Provide a few representative examples, a few-shot approach",
-        "Deliberately shrink the context window",
-        "Only use instructions phrased in the negative",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Few-shot prompting, using a handful of well-chosen examples, is an effective way to convey an expected format or style.",
-    },
-    {
-      id: "anthropic-cca-q14",
-      domainId: "ingenierie-prompt",
-      difficulty: "facile",
-      question: "What does zero-shot prompting refer to?",
-      options: [
-        "Asking for a response without providing any prior example",
-        "Providing ten examples before asking the question",
-        "Completely disabling the system prompt",
-        "Sending the prompt across several successive requests",
-      ],
-      correctIndex: 0,
-      explanation:
-        "Zero-shot prompting means phrasing a request relying solely on instructions, without an example provided beforehand.",
-    },
-    {
-      id: "anthropic-cca-q15",
-      domainId: "ingenierie-prompt",
-      difficulty: "moyen",
-      question:
-        "Why is it recommended to place stable instructions before variable content in a request sent to Claude?",
-      options: [
-        "It has no measurable effect on performance",
-        "It maximizes the chances of reusing the prompt cache and reduces costs",
-        "It's a technical requirement for the API to accept the request",
-        "It mechanically prevents any hallucination",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Placing stable content before variable content favors the prefix matching needed for prompt caching, which reduces latency and cost.",
-    },
-    {
-      id: "anthropic-cca-q16",
-      domainId: "integration-api",
-      difficulty: "facile",
-      question:
-        "What is the single main endpoint used to interact with a Claude model through the Anthropic API?",
-      options: ["/v1/chat", "/v1/completions", "/v1/messages", "/v1/generate"],
-      correctIndex: 2,
-      explanation:
-        "All interactions with a Claude model go through the Messages API, exposed at the /v1/messages endpoint.",
-    },
-    {
-      id: "anthropic-cca-q17",
-      domainId: "integration-api",
-      difficulty: "moyen",
-      question: "What does a stop_reason equal to tool_use mean in an API response?",
-      options: [
-        "The model has encountered an unrecoverable internal error",
-        "The model wants a tool defined by the developer to be executed and is waiting for its result",
-        "The conversation is permanently over",
-        "The organization's token quota has been exhausted",
-      ],
-      correctIndex: 1,
-      explanation:
-        "A stop_reason of tool_use indicates that the model has generated a tool call and is waiting for the application to execute that tool and return the result.",
-    },
-    {
-      id: "anthropic-cca-q18",
-      domainId: "integration-api",
-      difficulty: "moyen",
-      question:
-        "After executing the tool Claude requested, how should the developer return the result to continue the agentic loop?",
-      options: [
-        "By placing it in a new system field",
-        "As a tool_result block in a following user message",
-        "By directly editing the content of the model's previous response",
-        "No result needs to be returned; the model continues on its own",
-      ],
-      correctIndex: 1,
-      explanation:
-        "The result of the executed tool must be returned as a tool_result block in a new user message so the model can continue.",
-    },
-    {
-      id: "anthropic-cca-q19",
-      domainId: "integration-api",
-      difficulty: "difficile",
-      question:
-        "An application needs to handle potentially very long responses without risking an HTTP timeout. Which practice fits best?",
-      options: [
-        "Reduce max_tokens to an arbitrarily low value",
-        "Use streaming mode rather than a classic blocking request",
-        "Completely disable the system prompt",
-        "Send the same request several times in parallel",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Streaming returns the response progressively and avoids the timeout risks associated with waiting for a long response generated all at once.",
-    },
-    {
-      id: "anthropic-cca-q20",
-      domainId: "integration-api",
-      difficulty: "facile",
-      question:
-        "Which source formats are commonly accepted to let Claude analyze an image?",
-      options: [
-        "Only links to live video platforms",
-        "An image encoded in base64 or provided via a public URL",
-        "Only files in PDF format",
-        "A real-time video stream",
-      ],
-      correctIndex: 1,
-      explanation:
-        "An image content block accepts a source encoded in base64 or a public URL pointing to the image.",
-    },
-    {
-      id: "anthropic-cca-q21",
-      domainId: "integration-api",
-      difficulty: "moyen",
-      question:
-        "To classify a very large volume of documents with no immediate latency constraint, which API feature reduces cost most effectively?",
-      options: [
-        "Streaming mode",
-        "The Batch API, which processes requests asynchronously at a reduced cost",
-        "Systematically increasing the size of the system prompt",
-        "Disabling tool use",
-      ],
-      correctIndex: 1,
-      explanation:
-        "The Batch API is designed for large-scale, non-urgent processing and offers a reduced rate compared to equivalent synchronous calls.",
-    },
-    {
-      id: "anthropic-cca-q22",
-      domainId: "integration-api",
-      difficulty: "difficile",
-      question:
-        "A team notices a high API bill even though request volume is stable, and it resends a system prompt of several thousand tokens in full with every call with no cache active. What is the most likely cause?",
-      options: [
-        "This behavior has no impact on the final cost",
-        "Every request bills the entire system prompt as input tokens, which can be reduced by enabling prompt caching",
-        "Cost depends only on the number of output tokens generated",
-        "The API applies a flat rate regardless of the volume of tokens sent",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Without caching, a long system prompt is billed in full as input tokens on every request, which can add up to significant cost at high volume.",
-    },
-    {
-      id: "anthropic-cca-q23",
-      domainId: "integration-api",
-      difficulty: "facile",
-      question: "What does a token represent in the context of Claude API pricing?",
-      options: [
-        "An API key valid for one month",
-        "A unit of text used to measure and bill the model's input and output",
-        "A unique identifier assigned to each conversation",
-        "A compressed image sent to the model",
-      ],
-      correctIndex: 1,
-      explanation:
-        "The token is the basic unit used to measure the volume of text processed and calculate the cost of a request.",
-    },
-    {
-      id: "anthropic-cca-q24",
-      domainId: "ia-responsable",
-      difficulty: "facile",
-      question: "What is Constitutional AI, the approach Anthropic uses to train Claude?",
-      options: [
-        "A technical method for compressing models",
-        "An approach that trains the model to follow an explicit set of principles rather than relying solely on direct human feedback",
-        "An encryption protocol for requests sent to the API",
-        "A legal certification required to use the Anthropic API",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Constitutional AI aims to make the model's behavior more predictable by making the principles it should follow explicit, rather than relying solely on direct human feedback on each response.",
-    },
-    {
-      id: "anthropic-cca-q25",
-      domainId: "ia-responsable",
-      difficulty: "moyen",
-      question:
-        "What is the main goal of red teaming applied to a model like Claude before it's deployed?",
-      options: [
-        "Improve the model's inference speed",
-        "Proactively identify ways the model could be misused or produce dangerous output",
-        "Reduce the cost of output tokens",
-        "Increase the size of the context window",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Red teaming involves adversarially testing a model to spot safety weaknesses before a large-scale deployment.",
-    },
-    {
-      id: "anthropic-cca-q26",
-      domainId: "ia-responsable",
-      difficulty: "moyen",
-      question:
-        "A startup is considering a use case for the Claude API that might conflict with Anthropic's Usage Policy. What is the expected best practice for a certified professional?",
-      options: [
-        "Work around the model's refusals through repeated rephrasing",
-        "Review and comply with Anthropic's Usage Policy before deploying this use case",
-        "Ignore the policy as long as the model technically agrees to respond",
-        "Disable the safety mechanisms through an API parameter",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Any developer integrating the Claude API is responsible for complying with Anthropic's Usage Policy for their own use case.",
-    },
-    {
-      id: "anthropic-cca-q27",
-      domainId: "ia-responsable",
-      difficulty: "difficile",
-      question:
-        "An API response contains a stop_reason equal to refusal. What behavior is expected on the application side?",
-      options: [
-        "Ignore this field and treat the response as a normal response",
-        "Review the associated information to understand the refusal category before deciding what to show the user",
-        "Automatically retry the same request in a loop until a response is obtained",
-        "Always treat this as a simple network error to retry",
-      ],
-      correctIndex: 1,
-      explanation:
-        "A refusal should be treated as useful structured information, allowing the application's behavior to be adapted rather than being ignored or blindly retried.",
-    },
-    {
-      id: "anthropic-cca-q28",
-      domainId: "ia-responsable",
-      difficulty: "facile",
-      question: "What is a hallucination in the context of a language model like Claude?",
-      options: [
-        "A display bug on the user interface",
-        "A response stated with confidence but factually incorrect or fabricated",
-        "An abnormally long latency",
-        "A connection error to the API server",
-      ],
-      correctIndex: 1,
-      explanation:
-        "A hallucination is a response produced confidently by the model that doesn't match the actual facts.",
-    },
-    {
-      id: "anthropic-cca-q29",
-      domainId: "ia-responsable",
-      difficulty: "moyen",
-      question:
-        "To reduce the risk of hallucination on precise factual questions, which practice is recommended?",
-      options: [
-        "Only increase the model's temperature",
-        "Ground the response in documents provided in context or request verifiable citations",
-        "Ask the same question several times and only keep the first response",
-        "Completely remove the system prompt",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Grounding responses in verifiable sources, for example through a RAG pipeline, reduces the risk of factually incorrect responses.",
-    },
-    {
-      id: "anthropic-cca-q30",
-      domainId: "ia-responsable",
-      difficulty: "difficile",
-      question:
-        "A medical application uses Claude to draft summaries of patient records for doctors. Which governance measure best aligns with a responsible AI approach?",
-      options: [
-        "Publish the summaries directly without human review to save time",
-        "Maintain systematic human oversight and never present the model's output as a definitive diagnosis",
-        "Disable all logging of exchanges to preserve confidentiality",
-        "Remove the system prompt to speed up response times",
-      ],
-      correctIndex: 1,
-      explanation:
-        "For a high-stakes use case like healthcare, systematic human oversight remains essential, and the model must not substitute for a medical diagnosis.",
-    },
-    {
-      id: "anthropic-cca-q31",
-      domainId: "ia-responsable",
-      difficulty: "facile",
-      question: "What does Anthropic's Usage Policy for the Claude API concretely define?",
-      options: [
-        "Only the pricing applicable to the API",
-        "The permitted and prohibited uses of the model that developers must comply with",
-        "Only the file formats accepted by the API",
-        "A policy that applies exclusively to claude.ai users and not the API",
-      ],
-      correctIndex: 1,
-      explanation:
-        "The Usage Policy defines the framework of permitted and prohibited uses of Claude models, applicable to any use, including through the API.",
-    },
-    {
-      id: "anthropic-cca-q32",
-      domainId: "cas-usage-metier",
-      difficulty: "facile",
-      question:
-        "In a RAG architecture using Claude, what is the role of the retrieval step?",
-      options: [
-        "Generate the final response directly in place of the model",
-        "Find the relevant documents or passages to inject into the model's context before generation",
-        "Compress the model to reduce its inference cost",
-        "Automatically translate the question asked by the user",
-      ],
-      correctIndex: 1,
-      explanation:
-        "The retrieval step consists of identifying and supplying the model with the relevant documents that will serve as the basis for its response.",
-    },
-    {
-      id: "anthropic-cca-q33",
-      domainId: "cas-usage-metier",
-      difficulty: "moyen",
-      question:
-        "A team is torn between a simple call to the Claude API and building an agent with a tool-calling loop. Which criterion justifies using an agent?",
-      options: [
-        "The task is simple and can be fully specified in advance",
-        "The task is multi-step, open-ended, and requires exploration guided by the model",
-        "The available budget is unlimited regardless of context",
-        "An agent is by definition always cheaper than a simple call",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Using an agent is mainly justified for open-ended, multi-step tasks that are hard to fully specify in advance.",
-    },
-    {
-      id: "anthropic-cca-q34",
-      domainId: "cas-usage-metier",
-      difficulty: "facile",
-      question:
-        "Before deploying a Claude-based application to production, which practice makes it possible to objectively measure response quality?",
-      options: [
-        "Rely solely on the subjective impression of a single tester",
-        "Build a representative evaluation set and measure results against it",
-        "Only test the application once it's already in production",
-        "Skip testing and rely solely on the model's reputation",
-      ],
-      correctIndex: 1,
-      explanation:
-        "A representative evaluation set makes it possible to objectively measure an application's quality and catch regressions before it goes to production.",
-    },
-    {
-      id: "anthropic-cca-q35",
-      domainId: "cas-usage-metier",
-      difficulty: "moyen",
-      question:
-        "For a multi-turn conversational assistant, how is the conversation's context managed, given that the Claude API is stateless?",
-      options: [
-        "The Anthropic server automatically remembers all past conversations",
-        "The application must resend the relevant message history with every new request",
-        "It's impossible to build a multi-turn conversation with the Claude API",
-        "Every message must be sent over a separate network connection",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Since the API is stateless, it's up to the application to resend the relevant conversation history with each new request to maintain context.",
-    },
-    {
-      id: "anthropic-cca-q36",
-      domainId: "cas-usage-metier",
-      difficulty: "difficile",
-      question:
-        "A company wants to automatically surface insights from thousands of heterogeneous internal documents. Which approach fits best before scaling up to a complex system?",
-      options: [
-        "Deploy a fully autonomous, multi-tool agent directly without prior testing",
-        "Start with a simple retrieval-and-generation pipeline, evaluate it on a representative sample, and then add complexity if needed",
-        "Skip the evaluation step to save development time",
-        "Only use the least capable model without ever measuring the quality obtained",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Best practice is to start simple, measure quality on a representative sample, and only justify additional complexity when it's actually needed.",
-    },
-    {
-      id: "anthropic-cca-q37",
-      domainId: "cas-usage-metier",
-      difficulty: "moyen",
-      question:
-        "What is the main advantage of RAG over fully retraining the model to incorporate knowledge specific to a company?",
-      options: [
-        "RAG always produces identical results regardless of the context provided",
-        "RAG makes it possible to update the knowledge used without retraining the model, simply by changing the indexed documents",
-        "Retraining a Claude model doesn't exist and is never offered by Anthropic",
-        "RAG completely eliminates any risk of hallucination",
-      ],
-      correctIndex: 1,
-      explanation:
-        "RAG makes it possible to update the knowledge the model draws on by modifying the document base, without having to retrain the model itself.",
-    },
-    {
-      id: "anthropic-cca-q38",
-      domainId: "cas-usage-metier",
-      difficulty: "facile",
-      question:
-        "Why is it recommended to start at the simplest level, a single API call, before building a complex agent?",
-      options: [
-        "Because an agent is systematically forbidden by the usage policy",
-        "Because complexity, value, feasibility, and the cost of errors should justify moving to a more complex level",
-        "Because simple API calls are always free unlike agents",
-        "Because Claude technically doesn't support agent architectures",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Moving to a more complex architecture, like an agent, should be justified by the nature of the task rather than adopted by default.",
-    },
+    { id: "anthropic-cca-q01", domainId: "definition-tache", difficulty: "facile", question: "An HR manager gets an overly generic welcome note for new hires. What should she fix first?", options: ["Add the audience, tone, internal details, and expected format", "Ask Claude to \"do better\"", "Switch to the most capable model without changing the request", "Rerun the same request several times"], correctIndex: 0, explanation: "Claude knows neither the company nor the new hires: the gap is in the specification, not the model." },
+    { id: "anthropic-cca-q02", domainId: "definition-tache", difficulty: "moyen", question: "A project manager asks in one message for a migration plan, a budget, and a steering deck. What is the best approach?", options: ["Make the message longer with more style details", "Split into stages and validate the plan before producing the budget and deck", "Open three independent chats in parallel", "Accept the first draft as is"], correctIndex: 1, explanation: "The budget and deck depend on the plan. A checkpoint between stages stops an error from spreading." },
+    { id: "anthropic-cca-q03", domainId: "definition-tache", difficulty: "moyen", question: "A meeting summary lists the topics but leaves out the decisions. What is the most likely cause?", options: ["The model cannot summarize", "The transcript was too short", "The request did not ask to extract decisions, owners, and deadlines", "Web research was not turned on"], correctIndex: 2, explanation: "\"Write a summary\" with no criteria lets Claude decide what matters. Naming the expected elements fixes it." },
+    { id: "anthropic-cca-q04", domainId: "definition-tache", difficulty: "moyen", question: "After four rewrites an analysis is still off-target and the chat holds conflicting versions. What should you do?", options: ["Keep correcting line by line in the same thread", "Paste every version into a new message", "Ask Claude to guess the intent", "Start a new chat with a complete request and the right sources"], correctIndex: 3, explanation: "A context full of conflicting instructions degrades the answer; a fresh chat with a clean request works better." },
+    { id: "anthropic-cca-q05", domainId: "definition-tache", difficulty: "facile", question: "For a crisis press release, what should be added to the request first?", options: ["The validated facts, the key message, and what must not be said", "A list of synonyms", "Only the character count", "The model name"], correctIndex: 0, explanation: "In a crisis, validated facts and constraints matter more than style, and Claude cannot guess them." },
+    { id: "anthropic-cca-q06", domainId: "definition-tache", difficulty: "difficile", question: "A supplier scoring grid produces inconsistent scores from one supplier to the next. Which strategy should you use?", options: ["Ask for \"fairer\" scores", "Provide explicit criteria and a scale for each score", "Use web research", "Make the answer longer"], correctIndex: 1, explanation: "For an evaluation, the right strategy is to give criteria and a scale: scores become reproducible." },
+    { id: "anthropic-cca-q07", domainId: "definition-tache", difficulty: "moyen", question: "Which element is most often missing from a request that produces a generic answer?", options: ["A polite greeting", "The author's name", "Organization-specific context that Claude does not have by default", "A request for a quick answer"], correctIndex: 2, explanation: "Without internal context (figures, products, rules), Claude can only produce a general answer." },
+    { id: "anthropic-cca-q08", domainId: "evaluation-sorties", difficulty: "facile", question: "A market brief cites a study with an author, journal, and year. What should you do before sending it to the client?", options: ["Trust it because the reference is detailed", "Ask Claude whether it is sure", "Open the source and check that it exists and says that", "Remove every citation"], correctIndex: 2, explanation: "A precise, confident citation can be invented; only checking the source confirms it." },
+    { id: "anthropic-cca-q09", domainId: "evaluation-sorties", difficulty: "moyen", question: "An internal email draft and an official reply to a regulator were both written with Claude. How should you review them?", options: ["With the same quick read", "Match the depth: full verification and human sign-off for the regulator", "Only review the internal draft", "Let Claude review the regulator reply on its own"], correctIndex: 1, explanation: "The consequence of an error sets the level of verification and the need to escalate." },
+    { id: "anthropic-cca-q10", domainId: "evaluation-sorties", difficulty: "moyen", question: "A margin table computed in the response text has two inconsistent totals. What is the most reliable fix?", options: ["Redo the calculation with code-executed analysis on the source file", "Ask for a new written version", "Round the figures", "Hide the totals"], correctIndex: 0, explanation: "For calculations that must be exact, code execution gives a checkable result." },
+    { id: "anthropic-cca-q11", domainId: "evaluation-sorties", difficulty: "facile", question: "A summary for leadership is accurate but runs to eight technical pages. What should you do?", options: ["Send it as is", "Remove the figures", "Add more context", "Adapt it: decisions, key figures, and recommendations on one page"], correctIndex: 3, explanation: "An accurate output can still be unfit; format and detail depend on the reader." },
+    { id: "anthropic-cca-q12", domainId: "evaluation-sorties", difficulty: "moyen", question: "In a research answer, one market figure has no source while the other claims are sourced. How should you treat it?", options: ["Keep it since the rest is sourced", "Treat it as unverified and confirm it independently", "Round it", "Present it as an estimate without saying so"], correctIndex: 1, explanation: "Each claim is checked on its own; an unsourced figure does not inherit the reliability of the others." },
+    { id: "anthropic-cca-q13", domainId: "evaluation-sorties", difficulty: "difficile", question: "A sales pitch is well written but misses two constraints from the brief. What status should it get?", options: ["Ready to use", "Needs revision, with an instruction restating the two constraints", "Discard for good", "Send it and flag the gaps to the client"], correctIndex: 1, explanation: "The defect is identified and Claude can fix it with a precise instruction: the output needs revision." },
+    { id: "anthropic-cca-q14", domainId: "evaluation-sorties", difficulty: "moyen", question: "Which format best suits stock figures that a colleague must reimport into a spreadsheet?", options: ["A written paragraph", "An image of the table", "Structured data (table or CSV)", "A voice message"], correctIndex: 2, explanation: "Format follows use: structured data can be reused without retyping." },
+    { id: "anthropic-cca-q15", domainId: "choix-capacite-modele", difficulty: "facile", question: "An analyst must merge three Excel files and produce exact statistics. Which capability fits?", options: ["A chat with no files", "Web research", "Code-executed analysis on the uploaded files", "Memory alone"], correctIndex: 2, explanation: "Code execution computes on the actual data and makes the result reproducible." },
+    { id: "anthropic-cca-q16", domainId: "choix-capacite-modele", difficulty: "moyen", question: "A team sorts 200 short messages a day into five simple categories. Which model choice is most sensible?", options: ["A fast, low-cost model, after checking quality on a sample", "Always the most capable model at maximum effort", "A different model for each message", "Whichever model is listed first"], correctIndex: 0, explanation: "A simple, repeated task works well with a fast model; quality is validated before scaling." },
+    { id: "anthropic-cca-q17", domainId: "choix-capacite-modele", difficulty: "facile", question: "A consultant is preparing a study that needs many recent sources cross-checked. Which capability should she use?", options: ["Memory", "An empty artifact", "Research, then checking the cited sources", "A longer prompt with no sources"], correctIndex: 2, explanation: "Research explores and cites several sources; the citations still need checking." },
+    { id: "anthropic-cca-q18", domainId: "choix-capacite-modele", difficulty: "moyen", question: "A weeks-long chat has become slow and Claude forgets older decisions. What should you do?", options: ["Keep going in the same thread", "Summarize the decisions, save them in a Project, and start a new chat", "Paste the full history into every message", "Turn on incognito to reset everything"], correctIndex: 1, explanation: "The Project keeps durable material; a fresh chat with a summary avoids an overloaded context." },
+    { id: "anthropic-cca-q19", domainId: "choix-capacite-modele", difficulty: "facile", question: "Claude's memory holds an old priority that no longer applies. What should you do?", options: ["Edit or delete that memory in the memory settings", "Contradict it in every chat", "Turn off every Project", "Ignore it"], correctIndex: 0, explanation: "Memory needs upkeep: reviewing, editing, and deleting keeps answers relevant." },
+    { id: "anthropic-cca-q20", domainId: "choix-capacite-modele", difficulty: "moyen", question: "Simple answers take several minutes because effort is set to maximum. What should you do?", options: ["Switch accounts", "Lower the effort for these simple tasks and check that quality stays sufficient", "Delete memory", "Switch to web research"], correctIndex: 1, explanation: "Effort follows difficulty: low for mechanical tasks, high for hard analysis." },
+    { id: "anthropic-cca-q21", domainId: "choix-capacite-modele", difficulty: "difficile", question: "A weekly review must combine the team's Drive files, apply a house format, and produce a shareable document. Which combination fits?", options: ["A plain chat", "A Project with a Google Drive connector, a formatting Skill, and an artifact as output", "Web research only", "Memory and incognito"], correctIndex: 1, explanation: "Each need has its capability: a connector for data, a Skill for the procedure, an artifact for the deliverable." },
+    { id: "anthropic-cca-q22", domainId: "workflows", difficulty: "facile", question: "A team wants Claude to send personalised candidate rejections automatically. How should the work be split?", options: ["Claude drafts and sends with no review", "Claude drafts, a person reviews and sends", "No one reviews, to save time", "Claude alone decides who is shortlisted"], correctIndex: 1, explanation: "The message affects people and commits the company: human review keeps accountability where it belongs." },
+    { id: "anthropic-cca-q23", domainId: "workflows", difficulty: "moyen", question: "Every Monday a manager produces the same report with different prompts and inconsistent results. How can it be made reliable?", options: ["Change the prompt every week", "Copy last week's report", "Create a Project with instructions, knowledge, and a formatting Skill", "Ask a colleague to guess the format"], correctIndex: 2, explanation: "A shared setup gives consistent results from week to week and person to person." },
+    { id: "anthropic-cca-q24", domainId: "workflows", difficulty: "moyen", question: "A director asks whether Claude can \"replace the legal team\" for contract review. What should you answer?", options: ["Yes, without reservation", "No, Claude is useless for contracts", "Claude can flag clauses and prepare a summary; legal sign-off stays with lawyers", "Promise zero errors"], correctIndex: 2, explanation: "Describe the real benefit without overstating or understating it, along with the human oversight kept." },
+    { id: "anthropic-cca-q25", domainId: "workflows", difficulty: "moyen", question: "Which sequence turns a study, sales data, and interviews into an action plan?", options: ["Ask for the final plan straight away", "Start with the layout", "Clarify the need, research with sources, analyse data with code, then synthesize", "Ignore the interviews"], correctIndex: 2, explanation: "Each step produces a checkable base for the next." },
+    { id: "anthropic-cca-q26", domainId: "workflows", difficulty: "difficile", question: "A performance review is fully written and sent by Claude. What is the problem?", options: ["The tone is too formal", "Over-delegation of a decision that needs judgment and accountability", "The model is too fast", "No connector was used"], correctIndex: 1, explanation: "A decision that affects a person stays a human responsibility; Claude can help prepare it." },
+    { id: "anthropic-cca-q27", domainId: "workflows", difficulty: "moyen", question: "A reporting workflow is being handed over to a colleague. What should be passed on?", options: ["A link to an old chat", "Nothing, they will work it out", "A list of prompts with no context", "A documented Project: instructions, knowledge, the Skill used, and checkpoints"], correctIndex: 3, explanation: "Whoever takes over must be able to run and check the workflow without the original author." },
+    { id: "anthropic-cca-q28", domainId: "workflows", difficulty: "difficile", question: "A workflow is rolled out to the whole team after a single successful demo. What should have happened first?", options: ["Nothing more", "Measure the gain and the human rework rate on a real pilot", "Switch models", "Remove human review"], correctIndex: 1, explanation: "A demo proves nothing over time; a measured pilot justifies the rollout." },
+    { id: "anthropic-cca-q29", domainId: "configuration-connaissances", difficulty: "facile", question: "A sales-support Project must always use formal address and cite the current price list. Where should these go?", options: ["Both in every message", "The tone rule in the instructions, the price list in the Project's knowledge", "Both in personal memory", "The price list in the instructions, the tone in a file"], correctIndex: 1, explanation: "Instructions carry behaviour; knowledge carries reference material." },
+    { id: "anthropic-cca-q30", domainId: "configuration-connaissances", difficulty: "moyen", question: "A Project answers with an outdated refund policy. Which layer should you check first?", options: ["The chosen model", "The Project's knowledge: an outdated document is still there", "The interface colour", "The number of chats"], correctIndex: 1, explanation: "A quality drop often comes from a stale source; fix the responsible layer." },
+    { id: "anthropic-cca-q31", domainId: "configuration-connaissances", difficulty: "facile", question: "A team uploads the same export every week while the file lives in Google Drive. What should you suggest?", options: ["Upload more often", "Paste the table into the prompt", "Connect Google Drive to read the current version", "Delete old chats"], correctIndex: 2, explanation: "A connector avoids stale copies when the source changes often." },
+    { id: "anthropic-cca-q32", domainId: "configuration-connaissances", difficulty: "moyen", question: "One Project serves both recruiting and internal communications, and answers mix the two. What should you do?", options: ["Create two separate Projects with their own instructions and knowledge", "Add \"don't mix them\" to the prompt", "Remove the instructions", "Put everything in memory"], correctIndex: 0, explanation: "Isolating work streams stops one's sources and rules from affecting the other." },
+    { id: "anthropic-cca-q33", domainId: "configuration-connaissances", difficulty: "moyen", question: "The same meeting-minutes formatting procedure is copied into five Projects. Which option is easiest to maintain?", options: ["Keep it in every instruction", "Retype it on every request", "Package it as a reusable Skill", "Keep it in an email"], correctIndex: 2, explanation: "A Skill centralizes the procedure: one update benefits every Project." },
+    { id: "anthropic-cca-q34", domainId: "configuration-connaissances", difficulty: "difficile", question: "Every user of a Project repeats the same formatting rules at the start of each chat. What should be improved?", options: ["Move them into the Project's persistent instructions", "Put them in a PDF source", "Ask everyone to write less", "Turn on incognito"], correctIndex: 0, explanation: "Repeated rules belong in persistent instructions; individual requests keep the details." },
+    { id: "anthropic-cca-q35", domainId: "configuration-connaissances", difficulty: "difficile", question: "A Project holds five versions of the same spreadsheet and gives contradictory figures. What should you do?", options: ["Add a sixth version", "Keep a single current source, ideally through a connector", "Ask Claude to pick the right version", "Switch to a more capable model"], correctIndex: 1, explanation: "Duplicated, stale sources create noise; a single current source removes the contradiction." },
+    { id: "anthropic-cca-q36", domainId: "usage-responsable", difficulty: "facile", question: "An employee wants to analyse a named payroll file. What precaution comes first?", options: ["Upload the file as is", "Check internal policy, then anonymize or remove unneeded data", "Ask Claude to keep it secret", "Use a personal account"], correctIndex: 1, explanation: "Minimization and anonymization, within the organization's policy, reduce data exposure." },
+    { id: "anthropic-cca-q37", domainId: "usage-responsable", difficulty: "facile", question: "A recruiter wants Claude to rank candidates by assumed age. How should this use be classified?", options: ["Appropriate with review", "Appropriate if the file is anonymized", "Inappropriate: discriminatory and against usage rules", "Appropriate to save time"], correctIndex: 2, explanation: "Some uses must be refused whatever the safeguards; the decision is documented." },
+    { id: "anthropic-cca-q38", domainId: "usage-responsable", difficulty: "facile", question: "A manager wants to explore a reorganization idea without it staying in Claude's memory. What should he do?", options: ["Use an incognito chat", "Delete his account", "Write in capitals", "Ask Claude to forget later"], correctIndex: 0, explanation: "Incognito feeds neither memory nor history." },
+    { id: "anthropic-cca-q39", domainId: "usage-responsable", difficulty: "difficile", question: "Several teams paste customer data into Claude though they know the policy forbids it. What action closes the gap?", options: ["Only run another training", "Enforce the policy and add controls", "Remove the policy", "Do nothing"], correctIndex: 1, explanation: "The rule is known but bypassed: this is a control gap, not a training gap." },
+    { id: "anthropic-cca-q40", domainId: "usage-responsable", difficulty: "moyen", question: "A team wants to install a free Skill from a forum that uses its connectors. What is the right reflex?", options: ["Install it right away", "Install it on every account", "Check its origin, content, and access, then get it approved per policy", "Test it with real data"], correctIndex: 2, explanation: "A third-party extension can act on your data; trust is checked before installing." },
+    { id: "anthropic-cca-q41", domainId: "usage-responsable", difficulty: "moyen", question: "A client requires disclosure of AI use. A report written with Claude is presented to them as fully manual. Which competency is lacking?", options: ["Description", "Delegation", "Diligence", "Discernment"], correctIndex: 2, explanation: "Diligence includes being transparent about AI use when it is expected." },
+    { id: "anthropic-cca-q42", domainId: "usage-responsable", difficulty: "difficile", question: "New hires in a department upload confidential contracts because they do not know the internal rule. What action fits best?", options: ["Sanction them immediately", "Train the team on the rule and on data classification", "Ban Claude company-wide", "Ignore it"], correctIndex: 1, explanation: "The rule is unknown: this is a training gap, so training is the corrective action." },
   ],
   studyPlan: [
-    {
-      label: "Week 1, days 1-3: product fundamentals",
-      detail:
-        "Read the certification's official syllabus, understand the Opus, Sonnet, and Haiku model families, the concept of the context window, and the different channels for accessing Claude (claude.ai, Claude Code, direct API, partner cloud platforms).",
-    },
-    {
-      label: "Week 1, days 4-7: prompt engineering",
-      detail:
-        "Work through the module on structured prompting: system prompts, XML tags, few-shot, chain-of-thought. Rewrite three of your own prompts applying these techniques and compare the results.",
-    },
-    {
-      label: "Week 2, days 1-4: technical integration with the API",
-      detail:
-        "Study the Messages API in detail: streaming, tool use, image input, token management. Do small hands-on API exercises if possible, especially a complete tool use loop.",
-    },
-    {
-      label: "Week 2, days 5-7: responsible AI",
-      detail:
-        "Read the module on Constitutional AI, red teaming, and Anthropic's Usage Policy. Review the quiz questions on this domain and note any points that are still unclear to revisit.",
-    },
-    {
-      label: "Week 3, days 1-4: business use cases and glossary",
-      detail:
-        "Study the agent, assistant, and RAG patterns, as well as building an evaluation set. Reread the entire glossary once through to consolidate the technical vocabulary for the exam.",
-    },
-    {
-      label: "Week 3, days 5-7: practice exams and targeted review",
-      detail:
-        "Take the entire quiz bank under timed conditions, identify the weakest domains, then focus your final review on the technical API integration domain, the most heavily weighted in the certification.",
-    },
+    { label: "Week 1, days 1 and 2: the guide and AI Fluency", detail: "Read the official CCAO-F v1.1 guide (section 5: the six domains and their skills) and take Anthropic's free AI Fluency course to master Delegation, Description, Discernment, and Diligence." },
+    { label: "Week 1, days 3 to 5: request and verify", detail: "Work through the \"Write a request\" and \"Check an output\" modules. Take three of your real prompts, diagnose their flaws, then verify every citation in a research answer." },
+    { label: "Week 1, days 6 and 7: capabilities and models", detail: "For five everyday tasks, choose the capability (chat, Project, research, code, Skill, connector), the model tier, and the effort, and justify each choice in writing." },
+    { label: "Week 2, days 1 to 3: configure a Project", detail: "Create a Project for a recurring task with instructions, knowledge, a Skill, and a connector. Review, edit, and delete a few memories in Claude's memory." },
+    { label: "Week 2, days 4 and 5: workflows and governance", detail: "Map a process from your department, classifying each step (Claude, human, human review). Reread Anthropic's Usage Policy and prepare a sensitive dataset by anonymizing it." },
+    { label: "Week 2, days 6 and 7: mock exams", detail: "Take the timed mock exams, identify weak domains, and review output evaluation (20%) and workflows (18%) first, the two most heavily weighted domains." },
   ],
 };
 

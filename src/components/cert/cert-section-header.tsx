@@ -15,7 +15,7 @@ export function CertSectionHeader({
     <div>
       <Link
         href={`/certifications/${cert.slug}`}
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary"
+        className="inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-primary"
       >
         <ChevronLeft className="size-4" />
         {cert.name}

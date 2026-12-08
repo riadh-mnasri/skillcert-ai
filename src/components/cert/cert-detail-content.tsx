@@ -58,7 +58,7 @@ export function CertDetailContent({ slug }: { slug: string }) {
           href={cert.officialUrl}
           target="_blank"
           rel="noreferrer noopener"
-          className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
+          className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm text-primary hover:underline"
         >
           {lang === "fr" ? "Voir la page officielle" : "View the official page"}
           <ExternalLink className="size-3.5" />

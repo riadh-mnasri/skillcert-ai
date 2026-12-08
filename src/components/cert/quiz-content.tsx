@@ -26,7 +26,7 @@ export function QuizContent({ slug, activeDomainId }: { slug: string; activeDoma
         <Link
           href={`/certifications/${cert.slug}/qcm`}
           className={cn(
-            "rounded-full border px-3 py-1.5 text-xs font-medium",
+            "inline-flex min-h-10 items-center rounded-full border px-3.5 py-2 text-xs font-medium",
             !activeDomain ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary/60",
           )}
         >
@@ -39,7 +39,7 @@ export function QuizContent({ slug, activeDomainId }: { slug: string; activeDoma
               key={domain.id}
               href={`/certifications/${cert.slug}/qcm?domaine=${domain.id}`}
               className={cn(
-                "rounded-full border px-3 py-1.5 text-xs font-medium",
+                "inline-flex min-h-10 items-center rounded-full border px-3.5 py-2 text-xs font-medium",
                 activeDomain?.id === domain.id
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border hover:border-primary/60",

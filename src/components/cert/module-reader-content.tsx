@@ -24,7 +24,7 @@ export function ModuleReaderContent({ slug, moduleSlug }: { slug: string; module
       <CertSectionHeader cert={cert} title={courseModule.title} />
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        {domain && <Badge variant="secondary">{domain.title}</Badge>}
+        {domain && <Badge variant="secondary" className="h-auto max-w-full whitespace-normal py-0.5 text-left">{domain.title}</Badge>}
         <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
           <Clock3 className="size-3.5" />
           {courseModule.readMinutes} {t("moduleUi", "readTime")}

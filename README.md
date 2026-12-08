@@ -6,7 +6,7 @@ Plateforme indépendante de préparation aux certifications IA : cours, fiches d
 
 ## Certifications couvertes (v1)
 
-- **Anthropic** — Claude Certified Associate
+- **Anthropic** : Claude Certified Associate – Foundations (CCAO-F, guide v1.1 du 7 décembre 2026)
 - **OpenAI** — AI Foundations (OpenAI Academy, badge de complétion)
 - **AWS** — AWS Certified AI Practitioner (AIF-C01)
 - **Google Cloud** — Generative AI Leader

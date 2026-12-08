@@ -6,7 +6,7 @@ An independent study platform for AI certification exam preparation: courses, re
 
 ## Certifications covered (v1)
 
-- **Anthropic** — Claude Certified Associate
+- **Anthropic**: Claude Certified Associate – Foundations (CCAO-F, exam guide v1.1 effective December 7, 2026)
 - **OpenAI** — AI Foundations (OpenAI Academy, completion badge)
 - **AWS** — AWS Certified AI Practitioner (AIF-C01)
 - **Google Cloud** — Generative AI Leader
