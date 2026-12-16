@@ -5,6 +5,7 @@ export const dictionary = {
     certifications: { fr: "Certifications", en: "Certifications" },
     progression: { fr: "Ma progression", en: "My progress" },
     methode: { fr: "Méthode", en: "Method" },
+    nouveautes: { fr: "Nouveautés", en: "What's new" },
     cta: { fr: "Choisir ma certification", en: "Choose my certification" },
   },
   footer: {
@@ -26,6 +27,15 @@ export const dictionary = {
     author: { fr: "Auteur", en: "Author" },
     createdBy: { fr: "Créé par Riadh MNASRI", en: "Built by Riadh MNASRI" },
     aboutLink: { fr: "À propos de ce projet", en: "About this project" },
+  },
+  nouveautes: {
+    title: { fr: "Nouveautés des certifications IA", en: "AI certification updates" },
+    intro: {
+      fr: "Changements d'examen, nouveaux guides et annonces produit qui comptent pour votre préparation, vérifiés sur les pages officielles. Mis à jour chaque semaine.",
+      en: "Exam changes, new guides and product announcements that matter for your preparation, checked against official pages. Updated weekly.",
+    },
+    updated: { fr: "Dernière mise à jour", en: "Last updated" },
+    source: { fr: "Source officielle", en: "Official source" },
   },
   home: {
     badge: { fr: "5 fournisseurs IA, une seule méthode de révision", en: "5 AI providers, one revision method" },

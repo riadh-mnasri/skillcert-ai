@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: BASE_URL, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE_URL}/certifications`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/methode`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${BASE_URL}/nouveautes`, changeFrequency: "weekly", priority: 0.6 },
   ];
 
   const certRoutes = certifications.flatMap((cert) => {

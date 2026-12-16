@@ -28,6 +28,7 @@ export function SiteHeader() {
     { href: "/certifications", label: t("nav", "certifications") },
     { href: "/progression", label: t("nav", "progression") },
     { href: "/methode", label: t("nav", "methode") },
+    { href: "/nouveautes", label: t("nav", "nouveautes") },
   ];
 
   return (

@@ -3,12 +3,12 @@ import type { Certification } from "@/content/types";
 const certification: Certification = {
   slug: "azure-ai-fundamentals",
   providerId: "azure",
-  code: "AI-900",
+  code: "AI-901",
   name: "Microsoft Certified: Azure AI Fundamentals",
   level: "Fondamentaux",
   tagline: "Microsoft's official entry point for understanding artificial intelligence on Azure, with no heavy technical prerequisites.",
   description:
-    "Azure AI Fundamentals (AI-900) validates a basic understanding of AI and machine learning concepts, along with the Azure services that implement them: computer vision, natural language processing, generative AI, and responsible AI. It's aimed at AI beginners, non-technical people who work alongside data or AI teams, and developers who want to build a solid foundation before pursuing more advanced Azure AI certifications. It's often the first AI certification taken on a Microsoft path, ahead of AI-102 or DP-100.",
+    "Note: since April 15, 2026, this certification is earned with exam AI-901, which has two domains (AI concepts and capabilities, 40 to 45%; AI solutions with Microsoft Foundry, 55 to 60%). The modules below still follow the former AI-900 outline: they remain useful for concepts, but pair them with the official AI-901 study guide until they are rebuilt. Azure AI Fundamentals (AI-900) validated a basic understanding of AI and machine learning concepts, along with the Azure services that implement them: computer vision, natural language processing, generative AI, and responsible AI. It's aimed at AI beginners, non-technical people who work alongside data or AI teams, and developers who want to build a solid foundation before pursuing more advanced Azure AI certifications. It's often the first AI certification taken on a Microsoft path, ahead of AI-102 or DP-100.",
   officialUrl: "https://learn.microsoft.com/fr-fr/credentials/certifications/azure-ai-fundamentals/",
   format: {
     questionCount: 45,

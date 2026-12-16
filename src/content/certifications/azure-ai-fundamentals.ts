@@ -3,12 +3,12 @@ import type { Certification } from "@/content/types";
 const certification: Certification = {
   slug: "azure-ai-fundamentals",
   providerId: "azure",
-  code: "AI-900",
+  code: "AI-901",
   name: "Microsoft Certified: Azure AI Fundamentals",
   level: "Fondamentaux",
   tagline: "La porte d'entrée officielle Microsoft pour comprendre l'intelligence artificielle sur Azure, sans prérequis technique lourd.",
   description:
-    "Azure AI Fundamentals (AI-900) valide une compréhension de base des concepts d'IA et de machine learning ainsi que des services Azure qui les mettent en œuvre : vision par ordinateur, traitement du langage naturel, IA générative et IA responsable. Elle s'adresse aux débutants en IA, aux profils non techniques qui travaillent avec des équipes data ou IA, et aux développeurs qui veulent poser des bases solides avant de viser des certifications Azure AI plus avancées. C'est souvent la première certification IA passée dans un parcours Microsoft, avant AI-102 ou DP-100.",
+    "Attention : depuis le 15 avril 2026, cette certification s'obtient avec l'examen AI-901, en deux domaines (concepts et capacités de l'IA, 40 à 45 % ; solutions d'IA avec Microsoft Foundry, 55 à 60 %). Les modules ci-dessous suivent encore l'ancien programme AI-900 : ils restent utiles pour les concepts, mais complétez-les avec le guide d'étude officiel AI-901 en attendant leur refonte. Azure AI Fundamentals (AI-900) validait une compréhension de base des concepts d'IA et de machine learning ainsi que des services Azure qui les mettent en œuvre : vision par ordinateur, traitement du langage naturel, IA générative et IA responsable. Elle s'adresse aux débutants en IA, aux profils non techniques qui travaillent avec des équipes data ou IA, et aux développeurs qui veulent poser des bases solides avant de viser des certifications Azure AI plus avancées. C'est souvent la première certification IA passée dans un parcours Microsoft, avant AI-102 ou DP-100.",
   officialUrl: "https://learn.microsoft.com/fr-fr/credentials/certifications/azure-ai-fundamentals/",
   format: {
     questionCount: 45,
